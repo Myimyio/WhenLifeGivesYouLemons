@@ -235,7 +235,7 @@ function novoEstado() {
 
 // 6. SALVAR E CARREGAR
 
-const modoTeste = true;
+const modoTeste = false;
 
 function salvar() {
     localStorage.setItem('jogo', JSON.stringify(estado));
