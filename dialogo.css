@@ -1,0 +1,228 @@
+
+/* =========================================
+   CAIXA DE DIÁLOGO — OTOME VISUAL NOVEL
+========================================= */
+
+#dialogo {
+
+    --fundo: rgba(255, 249, 252, 0.96);
+    --texto: #594650;
+    --destaque: #bd829e;
+    --borda: #e5c4d3;
+
+    position: fixed;
+    z-index: 500;
+
+    bottom: 30px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 80vw;
+    min-height: 125px;
+
+    box-sizing: border-box;
+
+    padding: 38px 35px 25px;
+
+    background: var(--fundo);
+
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+
+    box-shadow:
+        0 5px 20px rgba(60, 35, 48, 0.18),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.7);
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   PLAQUINHA DO NOME
+========================================= */
+
+#dialogo-nome {
+
+    position: absolute;
+    top: -17px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    max-width: calc(100% - 40px);
+
+    min-height: 34px;
+
+    padding: 6px 20px;
+
+    box-sizing: border-box;
+
+    background: var(--destaque);
+    color: white;
+
+    border: 1px solid white;
+    border-radius: 3px;
+
+    box-shadow:
+        0 3px 8px rgba(60, 35, 48, 0.2);
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+}
+
+
+#dialogo-nome p {
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   POSIÇÃO DA PLAQUINHA
+========================================= */
+
+#dialogo-nome.esquerda {
+
+    left: 25px;
+    right: auto;
+
+}
+
+
+#dialogo-nome.direita {
+
+    right: 25px;
+    left: auto;
+
+}
+
+
+#dialogo-nome.escondido {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   TEXTO DA CONVERSA
+========================================= */
+
+#dialogo-texto {
+
+    margin: 0;
+
+    color: var(--texto);
+
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    letter-spacing: 0.3px;
+
+    white-space: pre-wrap;
+
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+
+    #dialogo {
+
+        width: calc(100vw - 25px);
+
+        bottom: 18px;
+
+        padding: 32px 20px 22px;
+
+    }
+
+    #dialogo-nome.esquerda {
+        left: 15px;
+    }
+
+    #dialogo-nome.direita {
+        right: 15px;
+    }
+
+    #dialogo-texto {
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================
+   ESCOLHAS
+========================================= */
+
+#dialogo-opcoes {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+    width: 100%;
+
+}
+
+
+.botao-escolha {
+
+    padding: 12px 16px;
+
+    border: 1px solid #d9b8c8;
+
+    border-radius: 10px;
+
+    background-color: #fff0f6;
+
+    color: #594451;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+
+}
+
+
+.botao-escolha:hover {
+
+    background-color: #f8dce9;
+
+}
+
+
+.botao-escolha:active {
+
+    background-color: #edc5d8;
+
+}

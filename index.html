@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>When Life Gives You Lemons</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dialogo.css">
+</head>
+
+<body>
+    <div id="objetos-cenario"></div>
+
+    <!-- HUD -->
+
+    <div id="hud">
+
+        <div id="calendario">
+            <h4 id="data">1 Fevereiro</h4>
+            <p id="periodo-dia">Manhã</p>
+        </div>
+
+        <div id="dinheiro-hud">
+            <h4>Dinheiro</h4>
+            <p id="qnt-dinheiro">R$ 50,00</p>
+        </div>
+
+        <div id="seguidores-hud">
+            <h4>Seguidores</h4>
+            <p id="qnt-seguidores">75</p>
+        </div>
+
+        <div id="reputacao-hud">
+            <h4>Reputação</h4>
+
+            <div id="linha-reputacao">
+                <p id="reputacao">baixa e</p>
+                <p id="fama">muito pouca</p>
+            </div>
+        </div>
+
+        <div id="humor-barra">
+            <h4>Humor</h4>
+
+            <div class="linha-barra">
+                <div id="barra-fundo">
+                    <div id="barra-progresso"></div>
+                </div>
+
+                <p id="qnt-humor">50</p>
+            </div>
+        </div>
+
+        <div id="energia-barra">
+            <h4>Energia</h4>
+
+            <div class="linha-barra">
+                <div id="energia-fundo">
+                    <div id="energia-progresso"></div>
+                </div>
+
+                <p id="qnt-energia">50</p>
+            </div>
+        </div>
+
+        <div id="dormir">
+            <button id="dormir-btn">dormir</button>
+        </div>
+
+    </div>
+
+
+    <!-- BOTÃO CELULAR -->
+
+    <button id="btn-celular">📱</button>
+
+
+    <!-- CELULAR ABERTO -->
+
+    <div id="celularAberto" class="escondido">
+    <div id="celularFrame">
+
+        <nav id="barra-status">
+            <span id="cel-dia">Seg</span>
+            <p id="cel-clima">☀️</p>
+            <div class="bateria">
+                <div id="bateria-nivel"></div>
+            </div>
+        </nav>
+
+        <section id="tela-home" class="tela">
+
+            <div class="grade-apps" id='tela-grades'>
+                <button class="app" data-tela="tela-chat"><i data-lucide="message-circle-heart"></i>chat</button>
+                <button class="app" data-tela="tela-MYdia"><i data-lucide="origami"></i>MYdia</button>
+                <button class="app" data-tela="tela-live"><i data-lucide="clapperboard"></i>Live</button>
+                <button class="app" data-tela="tela-loja"><i data-lucide="shopping-cart"></i>Store</button>
+                <button class="app" data-tela="tela-banco"><i data-lucide="credit-card"></i>Bank</button>
+                <button class="app" data-tela="tela-notas"><i data-lucide="notepad-text"></i>Notes</button>
+                <button class="app" data-tela="tela-fotos"><i data-lucide="image"></i>Photo</button>
+                <button class="app" data-tela="tela-config"><i data-lucide="settings"></i>Sttngs</button>
+            </div>
+
+        </section>
+
+
+
+        <section id="tela-chat" class="tela escondido">
+
+    <!-- Área onde aparecem as mensagens -->
+            <div id="chat-mensagens"></div>
+
+    <!-- Barra para escrever e enviar mensagens -->
+            <div id="chat-escrever">
+
+        <button id="btn-foto" type="button" title="Enviar foto">
+            📷
+        </button>
+
+        <input type="text" id="chat-input" placeholder="Escrever..." disabled >
+
+    </div>
+
+        </section>
+
+        <section id="tela-banco" class="tela escondido">
+            <h3>Banco</h3>
+            <p id="banco-saldo"></p>
+            <p id="banco-multiplicador"></p>
+        </section>
+        
+
+        <section id="tela-MYdia" class="tela escondido">
+            <button id="btn-perfil"><i data-lucide="user-round"></i></button>
+            <p>seu user</p>
+
+            <div id="feed"></div>
+
+            <button id="btn-postar"></button>
+        </section>
+
+        <section id="tela-live" class="tela escondido">
+            <div id="card-live">
+                <h3>LiveLevel</h3>
+                <p id="live-seguidores"></p>
+                <p id="live-fama"></p>
+
+                <div class="botoes-live">
+                    <button id="btnProfileLive">PROFILE</button>
+                    <button id="btnShopLive">SHOP</button>
+                </div>
+
+            <button id="btnStartStreaming">GET READY</button>
+            </div>
+        </section>
+
+
+
+        <footer id="barra-inferior">
+            <button> / </button>
+            <button id='btn-inicio'> o </button>
+            <button> — </button>
+        </footer>
+
+    </div>
+    </div>
+    
+
+<!-- LIVE ATIVA -->
+
+<div id="LiveAberta" class="escondido">
+    <div id="liveVideo">
+
+        <div id="liveInfo">
+            <p id="liveAudiencia"></p>
+            <p id="liveSeguidores"></p>
+            <p id="liveTempo"></p>
+            <p id="liveDinheiro"></p>
+        </div>
+
+        <div id="livePainel">
+            <p>Engajamento:</p>
+            <div id="liveFundoBarra">
+                <div id="liveBarra"></div>
+            </div>
+
+            <div id="liveBotoes">
+                <button id="btnAgradecer">agradecer</button>
+                <button id="btnConversar">conversar</button>
+            </div>
+
+            <div id="liveChat"></div>
+
+            <div id="pedido" class="escondido">
+                <p id="pedidoValor"></p>
+                <p id="pedidoUsuario"></p>
+                <p id="pedidoTexto"></p>
+
+                <div id="pedidoBotoes">
+                    <button id="btnAceitar">aceitar</button>
+                    <button id="btnRecusar">recusar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+    <!-- CAIXA DE DIÁLOGO -->
+
+    <div id="dialogo" class="escondido">
+
+        <div id="dialogo-nome" class="esquerda">
+            <p>Nome da personagem</p>
+        </div>
+
+        <p id="dialogo-texto">
+            Diálogo do personagem
+        </p>
+
+    </div>
+
+
+
+
+    <!-- FUNDO PRETO PARA TRANSIÇÕES -->
+
+    <div id="FundoPreto" class="">
+        <img id="imagemObjeto" src="item.jpg">
+    </div>
+
+
+<section id="preparar" class="escondido">
+
+    <div id="personagemBase">
+        <img id="personagemChibi" src="BaseChibi.png">
+        <div class="camada" id="camada-conjunto"></div>
+        <div class="camada" id="camada-acessorio"></div>
+        <div class="camada" id="camada-brinquedo"></div>
+    </div>
+
+    <button id="btnComecarLive">START STREAMING!</button>
+
+    <div id="preparar-painel">
+
+        <h1>Get Ready</h1>
+
+        <div class="secao-itens">
+            <h2>Conjunto</h2>
+            <div class="lista-itens" id="lista-conjunto"></div>
+        </div>
+
+        <div class="secao-itens">
+            <h2>Acessório</h2>
+            <div class="lista-itens" id="lista-acessorio"></div>
+        </div>
+
+        <div class="secao-itens">
+            <h2>Brinquedos</h2>
+            <div class="lista-itens" id="lista-brinquedo"></div>
+        </div>
+
+
+    </div>
+
+</section>
+
+<section id='shop' class="escondido">
+      <div id='fundoShop'>
+        <h1> SHOP!</h3>
+        <p id="dinheiroLoja"></p>
+        <button id='voltarInicial'>X</button>
+        <div id="modal-produto" class="escondido">
+    <img id="modal-img" src="" alt="Produto">
+    <h3 id="modal-nome"></h3>
+    <p>Preço: R$ <span id="modal-preco"></span></p>
+    
+    <button id="btn-confirmar-compra">Comprar</button>
+    <button id="btn-fechar-modal">Cancelar</button>
+</div>
+        <div id='fileiras'>
+          <div id='shop-conjunto' class='shopFileira'></div>
+          <div id='shop-acessorio' class='shopFileira'></div>
+          <div id='shop-brinquedo' class='shopFileira'></div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section id="contas" class="escondido">
+
+    <div id="contas-card">
+
+        <button id="contas-fechar">X</button>
+
+        <h1>CONTAS DO MÊS</h1>
+
+        <div id="contas-lista"></div>
+
+        <div id="contas-rodape">
+            <h2>TOTAL GASTO:</h2>
+            <p id="contas-total">0,00 R$</p>
+            <p id="contas-aviso"></p>
+            <button id="btnPagarContas">PAGAR</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- SCRIPTS -->
+
+    <script> lucide.createIcons(); </script>
+
+    <script type="module">
+    import { play, unlockAudio } from "https://esm.sh/plinkfx@0";
+
+    window.plinkPlay = play;
+    window.plinkLiberar = unlockAudio;
+
+    document.addEventListener('click', () => {
+
+        unlockAudio();
+
+        // Tenta iniciar o som depois de liberar o áudio
+        if (window.iniciarClima) {
+            window.iniciarClima();
+        }
+
+    }, { once: true });
+
+</script>
+
+    <script src="estado.js"></script>
+    <script src="objetos.js"></script>
+    <script src="dialogo.js"></script>
+    <script src="contas.js"></script>
+    <script src="historia.js"></script>
+    <script src="celular.js"></script>
+    <script src="live.js"></script>
+    <script src="preparar.js"></script>
+    <script src="loja.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1432 @@
+body {
+  background-image: url('https://uploads.onecompiler.io/44jw4uzuq/45beuu4gp/quartoTarde.jpg');
+  background-size: cover;       /* Faz a imagem cobrir toda a tela */
+  background-position: center;  /* Centraliza a imagem */
+  background-repeat: no-repeat; /* Evita que a imagem se repita */
+  min-height: 100vh;            /* Garante que o body tenha no mínimo a altura da tela */
+  margin: 0;                    /* Remove as margens padrão do navegador */
+}
+
+* {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+#hud {
+
+
+
+
+  position: relative;
+  z-index: 1001;  
+  
+  
+  display: flex;
+  flex-direction: row;
+  align-items: stretch; /* deixa todos os 4 cards com a mesma altura */
+  gap: 25px;
+  padding: 0;
+  margin: 0;
+  background-color: #f4dde5;
+}
+
+#hud > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px 16px;
+  gap: 4px;
+}
+
+
+#hud h4,
+#hud p {
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Alinha a barrinha e o número 50 lado a lado */
+.linha-barra {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Fundo da barra de progresso */
+#barra-fundo, #energia-fundo {
+  width: 100px;
+  height: 75%;
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 2px;           /* cria a folga entre o fundo e a barra verde */
+  box-sizing: border-box; /* mantém a altura total exatamente em 12px */
+}
+
+/* Preenchimento interno controlado pelo JS */
+#barra-progresso, #energia-progresso {
+  width: 50%;
+  height: 100%;
+  background-color: #e1b9c5;
+  border-radius: 4px;     /* arredonda a barra interna para acompanhar a borda */
+  transition: width 0.3s;
+}
+
+
+#linha-reputacao {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+
+
+
+
+#FundoPreto {
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* Centraliza na horizontal (esquerda/direita) */
+}
+
+#FundoPreto.escondido {
+    display: none !important;
+}
+
+#imagemObjeto{
+  position:absolute;
+  bottom: 50vh;
+}
+
+
+
+
+
+
+
+
+
+
+
+#btn-celular {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+
+  width: 70px;            /* largura e altura iguais formam um círculo */
+  height: 70px;
+  border-radius: 50%;     /* deixa perfeitamente redondo */
+
+  display: flex;          /* centraliza o ícone/texto no meio do círculo */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  font-size: 35px;        /* bom tamanho para um ícone, emoji ou texto curto */
+  background-color:  #d4cbcb;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.escondido {
+  display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   CELULAR — ESTILO ADAPTADO AO JOGO
+===================================================== */
+
+
+/* ----- CONFIGURAÇÕES GERAIS ----- */
+
+#celularAberto,
+#celularAberto * {
+    box-sizing: border-box;
+}
+
+#celularFrame {
+    position: absolute;
+
+    right: 20px;
+    bottom: 80px;
+
+    width: 40vh;
+    height: 65vh;
+
+    border: none;
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    margin: 0;
+
+    background-color: #222;
+    color: white;
+
+    font-family: sans-serif;
+}
+
+
+/* =====================================================
+   TELAS
+===================================================== */
+
+#celularFrame .tela {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 40px 16px 58px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* ----- TELA INICIAL ----- */
+
+#celularFrame #tela-home {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100%;
+}
+
+#celularFrame #tela-home.escondido {
+    display: none;
+}
+
+
+/* =====================================================
+   GRADE DE APLICATIVOS
+===================================================== */
+
+#celularFrame .grade-apps {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+
+    gap: 10px;
+
+    height: 100%;
+    width: 100%;
+}
+
+
+/* ----- BOTÕES DOS APPS ----- */
+
+#celularFrame .app {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   BARRA DE STATUS
+===================================================== */
+
+#celularFrame #barra-status {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 32px;
+
+    padding: 0 16px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 13px;
+
+    z-index: 1000;
+}
+
+#celularFrame #barra-status p {
+    margin: 0;
+}
+
+
+/* ----- BATERIA ----- */
+
+#celularFrame .bateria {
+    position: relative;
+
+    width: 28px;
+    height: 14px;
+
+    border: 2px solid white;
+    border-radius: 4px;
+
+    padding: 1px;
+}
+
+/* Pontinha da bateria */
+
+#celularFrame .bateria::after {
+    content: '';
+
+    position: absolute;
+
+    right: -5px;
+    top: 3px;
+
+    width: 3px;
+    height: 4px;
+
+    background-color: white;
+
+    border-radius: 0 2px 2px 0;
+}
+
+#celularFrame #bateria-nivel {
+    width: 50%;
+    height: 100%;
+
+    background-color: #4caf50;
+
+    border-radius: 2px;
+
+    transition: width 0.3s;
+}
+
+
+/* =====================================================
+   BARRA INFERIOR
+===================================================== */
+
+#barra-inferior {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  
+  display: grid;
+
+  gap: 5px;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  z-index: 5;
+}
+
+/* =====================================================
+   CHAT
+===================================================== */
+
+#celularFrame #tela-chat {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: white;
+    color: #222;
+
+    padding: 40px 12px 42px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    overflow: hidden;
+
+    z-index: 2;
+}
+
+#celularFrame #tela-chat.escondido {
+    display: none;
+}
+
+
+/* =====================================================
+   ÁREA DE MENSAGENS
+===================================================== */
+
+#celularFrame #chat-mensagens {
+    flex: 1;
+
+    min-height: 0;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 10px 4px;
+}
+
+
+/* =====================================================
+   MENSAGENS DE TEXTO
+===================================================== */
+
+#celularFrame .mensagem-chat {
+    max-width: 75%;
+
+    min-width: 0;
+
+    padding: 10px 15px;
+
+    background-color: #e9e9e9;
+
+    border-radius: 18px;
+
+    overflow-wrap: anywhere;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   MENSAGENS DE FOTO
+===================================================== */
+
+#celularFrame .mensagem-foto {
+    padding: 0;
+
+    background: transparent;
+
+    max-width: 75%;
+}
+
+
+/* Retângulo da foto */
+
+#celularFrame .chat-foto-placeholder {
+    width: 150px;
+    max-width: 100%;
+
+    aspect-ratio: 5 / 3;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #dedede,
+        #bdbdbd
+    );
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #777;
+
+    font-size: 25px;
+}
+
+
+/* =====================================================
+   BARRA DE DIGITAÇÃO
+===================================================== */
+
+#celularFrame #chat-escrever {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 5px;
+
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+
+/* ----- CAMPO DE TEXTO ----- */
+
+#celularFrame #chat-input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 42px;
+
+    border: 1px solid #ddd;
+    border-radius: 30px;
+
+    padding: 0 16px;
+
+    outline: none;
+
+    background-color: #f5f5f5;
+
+    font-size: 13px;
+}
+
+#celularFrame #chat-input:focus {
+    border-color: #aaa;
+}
+
+
+/* ----- BOTÃO DA CÂMERA ----- */
+
+#celularFrame #btn-foto {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #f0f0f0;
+
+    font-size: 19px;
+
+    cursor: pointer;
+}
+
+#celularFrame #btn-foto:hover {
+    background-color: #e2e2e2;
+}
+
+
+/* =====================================================
+   BARRAS SOBRE O CHAT
+===================================================== */
+
+/* Barra superior */
+
+#celularFrame .chat-aberto #barra-status {
+    color: #333;
+
+    z-index: 5;
+}
+
+
+/* Bateria */
+
+#celularFrame .chat-aberto .bateria {
+    border-color: #333;
+}
+
+#celularFrame .chat-aberto .bateria::after {
+    background-color: #333;
+}
+
+
+
+
+/* =====================================================
+   ROLAGEM
+===================================================== */
+
+#celularFrame .tela,
+#celularFrame #chat-mensagens {
+    scrollbar-width: none;
+}
+
+#celularFrame .tela::-webkit-scrollbar,
+#celularFrame #chat-mensagens::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+#celularAberto {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* tela do MYdia */
+#celularFrame #tela-MYdia {
+    top: 32px;
+    height: calc(100% - 32px);
+    padding: 8px 8px 30px;
+    background-color: #d9d9d9;
+    color: black;
+    z-index: 2;
+}
+
+/* bolinha do perfil */
+#btn-perfil {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background-color: #999;
+    font-size: 22px;
+}
+
+#tela-MYdia p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+#feed {
+    height: calc(100% - 70px);
+    overflow-y: auto;
+}
+
+.post-foto {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    background-color: #1e1e1e;
+}
+
+#feed .curtidas {
+    font-size: 10px;
+}
+
+#btn-postar {
+    position: absolute;
+    right: 10px;
+    bottom: 30px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: red;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* tela da live */
+#celularFrame #tela-live {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    background-color: #242127;
+    color: black;
+}
+
+#celularFrame #tela-live.escondido {
+    display: none;
+}
+
+#card-live {
+    display: flex;
+    flex-direction: column;
+    width: 78%;
+    height: 57%;
+    padding: 14px 12px;
+    background-color: #b9add2;
+    border-radius: 14px;
+}
+
+#card-live h3 {
+    margin: 0 0 14px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+#card-live p {
+    margin: 0 0 12px;
+    font-size: 10px;
+}
+
+#card-live button {
+    border: none;
+    border-radius: 5px;
+    background-color: #5e5962;
+    color: black;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* empurra os botões para baixo */
+.botoes-live {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    margin-bottom: 4px;
+}
+
+.botoes-live button {
+    flex: 1;
+    height: 22px;
+}
+
+#card-live #btnStartStreaming {
+    width: 100%;
+    height: 45px;
+    flex-shrink: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== TELA DA LIVE ===== */
+
+#LiveAberta {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;              /* cobre HUD, celular e botões */
+    box-sizing: border-box;
+    padding: 25px 33px;
+    background-color: #242127;
+    font-family: sans-serif;
+}
+
+#LiveAberta.escondido {
+    display: none;
+}
+
+/* parte cinza */
+#liveVideo {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 14px 12px 14px 15px;
+    background-color: #d9d9d9;
+}
+
+#liveVideo button:disabled {
+    opacity: 0.5;
+}
+
+#liveInfo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+/* parte roxa */
+#livePainel {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 35%;
+    min-width: 200px;
+    padding: 9px;
+    border-radius: 16px;
+    background-color: #b9add2;
+}
+
+#livePainel p {
+    margin: 0;
+}
+
+#liveFundoBarra {
+    margin-top: 4px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background-color: #242127;
+}
+
+#liveBarra {
+    width: 50%;
+    height: 16px;
+    border-radius: 6px;
+    background-color: #dfd4fb;
+    transition: width 0.3s;
+}
+
+#liveBotoes {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0 12px;
+}
+
+#liveBotoes button {
+    width: 47%;
+    border: none;
+    padding: 3px;
+    background-color: #242127;
+    color: white;
+    cursor: pointer;
+}
+
+/* chat */
+#liveChat {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    color: white;
+    font-size: 10px;
+}
+
+#livePainel #liveChat p {
+    margin-bottom: 8px;
+}
+
+/* caixa do pedido */
+#pedido {
+    margin: 6px 4px 0;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background-color: #242127;
+    color: white;
+    text-align: center;
+    font-size: 10px;
+}
+
+#pedido.escondido {
+    display: none;
+}
+
+#pedidoValor {
+    padding: 6px;
+    border-radius: 9px;
+    background-color: #d9d9d9;
+    color: black;
+}
+
+#livePainel #pedidoUsuario,
+#livePainel #pedidoTexto {
+    margin-top: 10px;
+}
+
+#pedidoBotoes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+}
+
+#pedidoBotoes button {
+    width: 45%;
+    padding: 6px;
+    border: none;
+    border-radius: 9px;
+    background-color: #d9d9d9;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+
+#voltarInicial {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 2px solid #333333;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 900;
+}
+
+#voltarInicial:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#preparar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #d9d9d9;
+    z-index: 9999;
+}
+
+
+#preparar.escondido {
+    display: none;
+}
+
+
+/* ----- caixa branca do boneco (lado esquerdo) ----- */
+
+#personagemBase {
+    position: absolute;
+    left: 19vw;
+    top: 15vh;
+    transform: translateX(-50%);
+    height: 65vh;
+    width: 45vh;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    background-size: cover;
+    background-position: center;
+}
+
+#personagemChibi {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.camada {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+
+/* ----- botão START STREAMING ----- */
+
+#btnComecarLive {
+    position: absolute;
+    left: 19.6vw;
+    top: 85vh;
+    transform: translateX(-50%);
+    width: 27vw;
+    height: 4vw;
+    min-height: max(50px, 4vh);
+    background: #5a5a5a;
+    color: white;
+    border: none;
+    border-radius: 1.5vh;
+    font-size: 100%;
+    cursor: pointer;
+}
+
+#btnComecarLive:hover {
+    background: #333;
+}
+
+
+/* ----- painel roxo (lado direito) ----- */
+
+#preparar-painel {
+    position: absolute;
+    left: 43vw;
+    top: 11vh;
+    width: 50vw;
+    height: 79vh;
+    background: #b9a9d6;
+    border-radius: 5vh;
+    overflow-y: auto;
+    padding-bottom: 3vh;
+    scrollbar-width: thin;
+}
+
+#preparar-painel h1 {
+    color: white;
+    font-weight: 300;
+    font-size: 5.5vh;
+    line-height: 6vh;
+    text-align: center;
+    margin: 8vh 0 12vh 0;
+}
+
+
+/* ----- caixas cinzas (Conjunto, Acessório...) ----- */
+
+.secao-itens {
+    width: 87%;
+    height: 20vh;
+    margin: 0 auto 2.6vh auto;
+    background: #d9d9d9;
+    border-radius: 2.5vh;
+}
+
+.secao-itens h2 {
+    color: #999;
+    font-weight: 300;
+    font-size: 2.8vh;
+    line-height: 3.4vh;
+    text-align: center;
+    margin: 1vh 0 0.5vh 0;
+}
+
+/* Rola para o lado quando tem muitos itens */
+
+.lista-itens {
+    display: flex;
+    gap: 1vw;
+    overflow-x: auto;
+    padding: 0.5vh 1.5vw 1.5vh 1.5vw;
+    scrollbar-width: thin;
+}
+
+
+/* ----- quadradinhos dos itens ----- */
+
+.item {
+    flex-shrink: 0;
+    height: 11vh;
+    aspect-ratio: 1 / 1;
+    background-color: white;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    border-radius: 1vh;
+    font-size: 1.5vh;
+    color: #444;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 0.5vh;
+}
+
+/* Item escolhido: sombra e o texto "selecionado" no lugar do nome */
+
+.item.selecionado {
+    box-shadow: 0 0.5vh 1vh rgba(0, 0, 0, 0.4);
+    font-size: 0;
+}
+
+.item.selecionado::after {
+    content: 'selecionado';
+    font-size: 1.5vh;
+    color: black;
+}
+
+
+
+
+
+
+
+
+
+
+#modal-produto {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border: 2px solid #333;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 1000;
+}
+
+
+
+
+
+
+
+
+
+
+
+#dinheiroLoja {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    margin: 0;
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 2px solid #333333;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 900;
+}
+
+.shopFileira img { width: 100%; height: 100%; object-fit: contain; }.
+
+#shop {
+    position: absolute;
+    top: 0;
+    z-index: 9999;
+}
+#shop.escondido{
+    display: none;
+}
+
+#fundoShop {
+  background-color: aqua;
+  width: 100vw;
+  height: 100vh;
+}
+
+#fundoShop h1 {
+  position: absolute;
+  left: 50%;
+  font-size: 8vh;
+  transform: translateX(-50%);
+}
+
+#fileiras {
+    box-sizing: border-box;
+    position: absolute;
+    bottom: 0;
+    margin: 30px;
+    background-color: aliceblue;
+    width: calc(100% - 60px);
+    height: 75vh;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.shopFileira {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 75%;
+    min-width: 0;
+}
+
+.shopFileira button {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+/* Centraliza os botões quando houver espaço */
+.shopFileira {
+    justify-content: safe center;
+}
+
+
+
+
+
+.shopFileira {
+    scrollbar-width: none; /* Firefox */
+}
+
+.shopFileira::-webkit-scrollbar {
+    display: none; /* Chrome, Edge e Safari */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== CONTAS DO MÊS ===== */
+
+/* A tela é transparente e não bloqueia cliques.
+   Só o quadro cinza recebe cliques. */
+
+#contas {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 1200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#contas.escondido {
+    display: none;
+}
+
+#contas-card {
+    position: relative;
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 46vh;
+    height: 70vh;
+    padding: 4vh 4vh 3vh 4vh;
+    background: #d9d9d9;
+    border: 0.2vh solid #222;
+    box-shadow: 0 1vh 2vh rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    color: #222;
+    font-family: sans-serif;
+}
+
+#contas-fechar {
+    position: absolute;
+    top: 1vh;
+    right: 1.5vh;
+    background: none;
+    border: none;
+    font-size: 3vh;
+    cursor: pointer;
+}
+
+#contas-card h1 {
+    margin: 0 0 5vh 0;
+    font-size: 3.6vh;
+    font-weight: 300;
+    text-align: center;
+}
+
+/* Lista de contas: rola se tiver muitas */
+
+#contas-lista {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+#contas-lista p {
+    margin: 0 0 3vh 0;
+    font-size: 2vh;
+}
+
+/* Parte de baixo: total e botão */
+
+#contas-rodape {
+    text-align: center;
+}
+
+#contas-rodape h2 {
+    margin: 0;
+    font-size: 4.2vh;
+    font-weight: 300;
+}
+
+#contas-total {
+    margin: 0 0 1vh 0;
+    font-size: 4.2vh;
+}
+
+#contas-aviso {
+    margin: 0 0 1vh 0;
+    min-height: 2.4vh;
+    font-size: 1.8vh;
+    color: #7a2222;
+}
+
+#btnPagarContas {
+    padding: 1vh 3vh;
+    background: #242127;
+    color: white;
+    border: none;
+    border-radius: 0.8vh;
+    font-size: 3.4vh;
+    cursor: pointer;
+}
+
+#btnPagarContas:hover {
+    background: #000;
+}
+
+
+
+
+
+
+/* ===== PERSONAGENS ===== */
+
+.personagem {
+    position: fixed;
+    bottom: 0;
+    width: 85vw;
+    height: 85vh;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.pos-esquerda {
+    left: 5vw;
+}
+
+.pos-centro {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.pos-direita {
+    right: 5vw;
+}
+
+
+
+
+#objetos-cenario {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.objeto-cenario {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.objeto-cenario:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 1vh;
+}
+
